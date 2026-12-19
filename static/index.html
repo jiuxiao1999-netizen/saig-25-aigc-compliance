@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>墨以文化 · 作品自查</title><link rel="stylesheet" href="/static/style.css">
+<header><div class="wrap nav"><div class="brand"><b>墨</b>墨以文化<small>作品自查</small></div><nav><button>批量核验</button><button>补标验真</button><button>版权台账</button><button>国标规范</button></nav><span id="health">正在连接</span></div></header>
+<main class="wrap"><div class="rule">合规铁律：仅支持合规核验与补充添加，严禁去除已有标识</div>
+<section><div class="bar"><div><small>01　/　IMAGE AUDIT</small><h1>批量核验工作台</h1></div><div><button id="clear">清空列表</button> <button id="demo">◫　载入 20 张自测图</button> <button class="primary" id="pick">＋　添加图片</button></div></div>
+<input type="file" hidden multiple id="files" accept="image/jpeg,image/png,image/webp">
+<div id="zone"><b>拖放作品到此处</b>　 JPG / PNG / WebP　·　上传至当前服务器，请勿提交敏感资料　·　每批最多 20 张　·　单张 ≤ 18 MB</div>
+<div class="bar sub"><span id="progress">等待添加作品</span><div class="controls"><div class="seg" id="scanMode" role="group" aria-label="扫描模式"><button type="button" data-deep="0" class="active" title="命中即早停 · 单区快速像素取证">普通模式（极速）</button><button type="button" data-deep="1" title="7区全扫 · 3区深度像素取证 · 超清法证">增强模式（深度）</button></div><label><input id="online" type="checkbox" disabled> <span id="provider">百炼 qwen4-max 视觉复核</span> <small id="note">未配置密钥</small></label></div></div>
+<div id="metrics"></div><div class="bar filter"><div id="chips"></div><select id="mode"><option>按显式标识判定统计</option><option>按含隐式 / 综合 AI 判定统计</option></select></div>
+<div id="grid"></div></section>
+<section hidden><small>02　/　METADATA</small><h1>隐式标识写入与读回验真</h1><div class="two">
+<form id="writer"><div class="bar"><h2>国标字段</h2><button type="button" id="choose">选择图片</button></div>
+<input type="file" hidden id="one" accept="image/jpeg,image/png,image/webp"><div id="chosen">请先选择作品，或从核验详情带入</div>
+<div class="fields"><label>内容属性 · Label<select name="Label"><option value="1">1　属于 AI 生成合成</option><option value="2">2　可能为 AI 生成合成</option><option value="3">3　疑似 AI 生成合成</option></select></label><label>生成服务商 · ContentProducer<input name="ContentProducer" value="江岸区墨以文化" required></label>
+<label>作品编号 · ProduceID<input name="ProduceID" placeholder="自动生成唯一编号"></label><label>生成预留 · ReservedCode1<input name="ReservedCode1"></label><label>传播服务商 · ContentPropagator<input name="ContentPropagator" placeholder="默认同生成方"></label><label>传播编号 · PropagateID<input name="PropagateID" placeholder="默认同作品编号"></label><label>传播预留 · ReservedCode2<input name="ReservedCode2"></label><label>同步补加显式角标<select name="side"><option value="">仅追加隐式标识</option><option value="right">新增底边 · 右下角</option><option value="left">新增底边 · 左下角</option></select></label>
+<label>字号占短边比例 (%)<input type="number" name="size" min="5" max="10" value="6"></label></div>
+<label><input style="width:auto" type="checkbox" name="blind" value="1"> 同步写入抗压缩像素盲水印（防微信转发洗元数据）</label><p>原文件保留。追加字段可能影响原有数字签名有效性，请保留原件核对。</p>
+<button class="primary wide">写入并立即读回验真　→</button></form><article id="verify">等待读回</article></div></section>
+<section hidden><div class="bar"><div><small>03　/　RIGHTS REGISTER</small><h1>版权与素材来源台账</h1></div><div class="actions"><a href="/export/xlsx">↓　Excel</a> <a href="/export/csv">↓　CSV</a> <button id="print">打印报告</button> <button class="primary" id="new">＋ 新建登记</button></div></div>
+<article><div class="bar"><div><input id="search" placeholder="搜索作品、编号、创作说明"> <select id="source"></select> <select id="status"></select></div><span id="count"></span></div><div id="table"></div><p>导出包含全部登记。打印使用当前筛选结果。SAMPLE 为演示凭证。</p></article></section>
+<section hidden><small>04　/　REFERENCE</small><h1>国标规范与使用边界</h1><article><h2>严禁用于去除他人标识</h2><p>《人工智能生成合成内容标识办法》自 2025 年 9 月 1 日施行。发布生成合成内容时应主动声明，使用平台标识功能。不得恶意删除、篡改、伪造或隐匿标识。</p>
+<h2>显式提示</h2><p>在图片适当位置添加可辨识提示。工具检查角落位置、OCR 置信度与字框高度，短边 5% 为本工具复核参考。品牌词只提示线索，无法自动认定法律合规。</p>
+<h2>GB 45438-2025　附录 E</h2><p>Label 的 1 / 2 / 3 分别代表属于、可能、疑似。ContentProducer 和 ProduceID 记录生成方与内容编号。ContentPropagator 和 PropagateID 记录传播方与传播编号。ReservedCode1、ReservedCode2 由双方预留。</p>
+<h2>人工复核</h2><p>C2PA 声明与签名真实性需分别核查。统计特征可能受插画或压缩影响，无法证明生成来源、原创性或版权归属。上传作品由当前服务器处理。开启视觉复核后，前三关均无标的图片会发送缩略图至配置的平台。请仅提交获授权的非敏感图片。</p>
+<a href="https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm" target="_blank">标识办法 ↗</a> <a href="https://www.tc260.org.cn/upload/2025-03-15/1742009439794081593.pdf" target="_blank">国标原文 ↗</a></article></section>
+<footer>江岸区墨以文化　 /　 AIGC 作品标识和版权自查工具　　·　　GB 45438-2025</footer></main>
+<dialog id="drawer"></dialog><dialog id="editor"><form id="entry"><div class="bar"><h2>作品登记</h2><button type="button" id="cancel">关闭</button></div><div id="inputs" class="fields"></div><div class="bar"><button type="button" id="del">删除登记记录</button><button class="primary">保存登记</button></div></form></dialog><script src="/static/app.js"></script></html>

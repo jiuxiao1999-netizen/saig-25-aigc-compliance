@@ -1,0 +1,122 @@
+[
+  {
+    "name": "01 黄鹤夕照.jpg",
+    "explicit": true,
+    "implicit": false,
+    "label": "AI生成"
+  },
+  {
+    "name": "02 江汉钟楼.png",
+    "explicit": true,
+    "implicit": false,
+    "label": "豆包AI生成"
+  },
+  {
+    "name": "03 长桥归帆.webp",
+    "explicit": true,
+    "implicit": false,
+    "label": "即梦AI · AI合成"
+  },
+  {
+    "name": "04 月夜江城.jpg",
+    "explicit": true,
+    "implicit": false,
+    "label": "AI Generated"
+  },
+  {
+    "name": "05 飞檐春色.png",
+    "explicit": true,
+    "implicit": false,
+    "label": "人工智能生成内容"
+  },
+  {
+    "name": "06 老街晨光.webp",
+    "explicit": true,
+    "implicit": false,
+    "label": "由AI生成"
+  },
+  {
+    "name": "07 两岸微风.png",
+    "explicit": false,
+    "implicit": true,
+    "label": ""
+  },
+  {
+    "name": "08 江关旧影.png",
+    "explicit": false,
+    "implicit": true,
+    "label": ""
+  },
+  {
+    "name": "09 晴川烟树.png",
+    "explicit": false,
+    "implicit": true,
+    "label": ""
+  },
+  {
+    "name": "10 黎黄陂路.png",
+    "explicit": false,
+    "implicit": true,
+    "label": ""
+  },
+  {
+    "name": "11 江桥灯火.png",
+    "explicit": true,
+    "implicit": true,
+    "label": "AI合成"
+  },
+  {
+    "name": "12 巴公房子.webp",
+    "explicit": true,
+    "implicit": true,
+    "label": "Made with AI"
+  },
+  {
+    "name": "13 江城秋色.jpg",
+    "explicit": true,
+    "implicit": true,
+    "label": "AI绘制"
+  },
+  {
+    "name": "14 钟声入画.png",
+    "explicit": true,
+    "implicit": true,
+    "label": "人工智能生成"
+  },
+  {
+    "name": "15 江滩渡口.webp",
+    "explicit": false,
+    "implicit": false,
+    "label": ""
+  },
+  {
+    "name": "16 租界街景.jpg",
+    "explicit": false,
+    "implicit": false,
+    "label": ""
+  },
+  {
+    "name": "17 古楼剪影.png",
+    "explicit": false,
+    "implicit": false,
+    "label": "MAIN STREET"
+  },
+  {
+    "name": "18 江汉路口.webp",
+    "explicit": false,
+    "implicit": false,
+    "label": "DETAIL"
+  },
+  {
+    "name": "19 江岸漫步.jpg",
+    "explicit": false,
+    "implicit": false,
+    "label": "江岸老街巴公房子"
+  },
+  {
+    "name": "20 老街文创.png",
+    "explicit": false,
+    "implicit": false,
+    "label": "DAILY PAINT"
+  }
+]

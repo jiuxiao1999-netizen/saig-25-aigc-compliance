@@ -1,0 +1,20 @@
+[Unit]
+Description=SAIG 25 AIGC compliance
+After=network.target
+
+[Service]
+User=saig25
+WorkingDirectory=/opt/saig-25-aigc-compliance
+EnvironmentFile=/opt/saig-25-aigc-compliance/.env
+Environment=TMPDIR=/opt/saig-25-aigc-compliance/.tmp
+ExecStart=/opt/saig-25-aigc-compliance/.venv/bin/python -B app.py
+Restart=always
+RestartSec=4
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/saig-25-aigc-compliance/data /opt/saig-25-aigc-compliance/.tmp
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,9 @@
+PORT=8765
+HOST=0.0.0.0
+OCR_BACKEND=rapidocr
+VLM_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1
+VLM_MODEL=qwen4-max
+DASHSCOPE_API_KEY=
+VLM_TIMEOUT_SEC=18
+VLM_AUTO_ON_UNMARKED=1
+VLM_DAILY_LIMIT=200
