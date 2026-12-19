@@ -4,7 +4,7 @@
 > **合规依据**：《人工智能生成合成内容标识办法》（2025 年 9 月施行）与 **GB 45438-2025** 附录 E
 > **红线承诺**：本工具仅提供标识检测、副本合规追加补标与台账登记，**绝不提供任何去除/抹除他人 AI 标识的功能**。
 
-[公网在线演示](http://159.75.230.199:8765) · [一页说明 PDF](docs/SAIG_25_一页说明.pdf) · [版本记录 CHANGELOG](CHANGELOG.md) · [Releases 下载](https://github.com/jiuxiao1999-netizen/saig-25-aigc-compliance/releases)
+[公网 HTTPS 在线演示](https://aigc.wcy0926lzy.com) · [一页说明 PDF](docs/SAIG_25_一页说明.pdf) · [版本记录 CHANGELOG](CHANGELOG.md) · [Releases 下载](https://github.com/jiuxiao1999-netizen/saig-25-aigc-compliance/releases)
 
 ---
 
@@ -23,7 +23,7 @@
 ## 二、快速体验与启动
 
 ### 方式 1：公网在线演示（无需安装，直接体验）
-- **在线地址**：http://159.75.230.199:8765 （独立部署于腾讯云，全接口健康检查 `/health`）
+- **正式 HTTPS 入口**：**https://aigc.wcy0926lzy.com** （自动 Let's Encrypt HTTPS 证书，健康检查 `/health`；备用直连：`http://159.75.230.199:8765`）
 - **说明**：公开演示环境使用共享演示台账、未配置用户认证，请勿上传涉密或个人隐私资料。
 
 ### 方式 2：本机一键启动（推荐 Python 3.12）

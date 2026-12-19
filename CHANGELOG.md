@@ -2,6 +2,10 @@
 
 All notable changes to **SAIG #25 · 墨以文化 AIGC 作品标识与版权自查工具** are documented in this file.
 
+## [v1.0.2] - 2026-12-19
+### Added
+- 正式上线 HTTPS 二级域名 `https://aigc.wcy0926lzy.com`（Caddy 自动 TLS 证书），同步在 `app.py` 放行该域名 `TRUSTED_HOSTS` 与 `Origin` 白名单。
+
 ## [v1.0.1] - 2026-12-19
 ### Documentation & Release Management
 - 标准化 `README.md`：首页嵌入 4 张核心功能界面截图、补充完整项目目录结构导航与实测验收数据。

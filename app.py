@@ -5,7 +5,7 @@ from openpyxl import Workbook
 from openpyxl.styles import PatternFill,Font
 from openpyxl.utils import get_column_letter
 app=Flask(__name__)
-app.config.update(MAX_CONTENT_LENGTH=20*1024*1024,TRUSTED_HOSTS=['127.0.0.1','localhost','159.75.230.199'],MAX_FORM_PARTS=20)
+app.config.update(MAX_CONTENT_LENGTH=20*1024*1024,TRUSTED_HOSTS=['127.0.0.1','localhost','159.75.230.199','aigc.wcy0926lzy.com'],MAX_FORM_PARTS=20)
 DB='data/registry.db'
 ROOT=Path('sample_dataset')
 keys='id title source model notes license explicit implicit status owner date sha'.split()
@@ -22,7 +22,7 @@ def init():
     db.execute('insert into registry values (?,?)',(vals[0],json.dumps(dict(zip(keys,vals)))))
 @app.before_request
 def guard():
- if request.method!='GET' and request.headers.get('Origin') not in (None,'http://127.0.0.1:8765','http://localhost:8765','http://159.75.230.199:8765'):abort(403)
+ if request.method!='GET' and request.headers.get('Origin') not in (None,'http://127.0.0.1:8765','http://localhost:8765','http://159.75.230.199:8765','https://aigc.wcy0926lzy.com'):abort(403)
  if request.method=='POST' and request.path in ('/scan','/write'):
   if not review.reserve(request.remote_addr):return jsonify(error='每分钟最多 30 次，请稍后再试'),429
 def upload():
