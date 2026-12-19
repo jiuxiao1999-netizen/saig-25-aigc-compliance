@@ -1,4 +1,20 @@
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),json=x=>esc(JSON.stringify(x,null,2))
+const themeButton=$('theme-toggle'),themeKey='saig25_theme'
+function applyTheme(theme){
+ document.documentElement.dataset.theme=theme
+ const dark=theme==='dark'
+ themeButton.textContent=dark?'☀️ 浅色':'🌙 深色'
+ themeButton.setAttribute('aria-label',dark?'切换到浅色主题':'切换到深色主题')
+}
+let initialTheme='light'
+try{if(localStorage.getItem(themeKey)==='dark')initialTheme='dark'}catch{}
+applyTheme(initialTheme)
+themeButton.addEventListener('click',()=>{
+ const theme=document.documentElement.dataset.theme==='dark'?'light':'dark'
+ applyTheme(theme)
+ try{localStorage.setItem(themeKey,theme)}catch{}
+})
+
 const tabs=[...document.querySelectorAll('nav button')],sections=[...document.querySelectorAll('section')]
 function tab(n){tabs.forEach((b,i)=>{b.classList.toggle('active',n==i);sections[i].hidden=n!=i});if(n==2)loadLedger();scrollTo(0,0)}
 tabs.forEach((b,i)=>b.onclick=()=>tab(i));tab(0)

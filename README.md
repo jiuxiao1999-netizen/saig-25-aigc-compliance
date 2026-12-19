@@ -83,6 +83,18 @@ saig-25-aigc-compliance/
 - **20 样图实测**：显式检测 **20/20**（干扰词零误报）、隐式检测 **20/20**、逐图补标后 JPEG 75 压缩像素盲水印读回 **20/20**。
 - **云端 Linux 真机实测**：公网 `/`、`/health`、`/scan`、`/write`、`/registry`、`/export/xlsx` 全 200，微信转手高逼真 AI 图实测准确预警，非 AI 平面图零误杀。
 
+
+### 3. 模型与核心组件官方来源及引用链接
+
+| 模型 / 组件 | 角色 | 官方来源与文档链接 |
+| :--- | :--- | :--- |
+| **OpenAI Codex** | 研发阶段主力工程实现与测试 | https://openai.com/codex/ |
+| **Google Antigravity / Gemini** | 研发阶段多 Agent 编排与文档验收 | https://ai.google.dev/gemini-api/docs |
+| **阿里云百炼（DashScope / Qwen）** | 运行时第 3 关可选视觉法证复核 | https://bailian.console.aliyun.com/ |
+| **Smaug AI Image Detector（ONNX）** | 运行时第 3 关本地像素扩散指纹取证 | https://huggingface.co/models?search=Smaug-AI-Image-Detector |
+| **RapidOCR** | 运行时第 1 关跨平台显式角标 OCR | https://github.com/RapidAI/RapidOCR |
+| **c2pa-python** | 运行时第 2 关官方 C2PA 离线验签 | https://github.com/contentauth/c2pa-python |
+| **《人工智能生成合成内容标识办法》** | 合规依据与 GB 45438-2025 七字段规范 | https://www.cac.gov.cn/ |
 ---
 
 ## 六、AI 协作研发说明（模型分工与占比）
