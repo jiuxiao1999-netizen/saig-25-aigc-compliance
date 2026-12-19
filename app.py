@@ -57,7 +57,7 @@ def stamp():
  with gate:return stamp_impl()
 def stamp_impl():
  d=request.form;b=upload();a=fields(d)
- out=write(b,a,d.get('side'),d.get('size',5),d.get('blind')=='1')
+ out=write(b,a,d.get('side'),d.get('size',5),d.get('blind')=='1',d.get('badge_text',''))
  recovered=None
  if d.get('blind')=='1':
   # Return only evidence, never the recompressed image.
@@ -69,8 +69,8 @@ def stamp_impl():
  offset=out.find(raw)
  if offset<0:offset=out.find(html.escape(raw.decode(),quote=False).encode())
  if a not in meta['AIGC'] or offset<0:abort(422)
- fmt=openim(out).format.lower()
- return dict(pixel=pixel.transform(openim(out)),jpeg75=recovered,expected=a,actual=next(v for v in meta['AIGC'] if v==a),before=metadata(b)['AIGC'],offset=offset,hex=out[offset:offset+32].hex(' '),channels=meta['channels'],fmt=fmt,file=base64.b64encode(out).decode(),signed=bool(meta['C2PA']))
+ out_im=openim(out);fmt=out_im.format.lower()
+ return dict(pixel=pixel.transform(out_im),jpeg75=recovered,expected=a,actual=next(v for v in meta['AIGC'] if v==a),before=metadata(b)['AIGC'],offset=offset,hex=out[offset:offset+32].hex(' '),channels=meta['channels'],fmt=fmt,dimensions='%s × %s'%out_im.size,file=base64.b64encode(out).decode(),signed=bool(meta['C2PA']))
 @app.route('/registry',methods=['GET','POST','DELETE'])
 def registry():
  with sqlite3.connect(DB) as db:

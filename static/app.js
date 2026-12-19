@@ -93,7 +93,7 @@ $('writer').onsubmit=async e=>{
  try{let r=await api('/write',fd)
  if(outUrl)URL.revokeObjectURL(outUrl)
  outUrl=URL.createObjectURL(new Blob([Uint8Array.from(atob(r.file),c=>c.charCodeAt(0))],{type:'image/'+r.fmt}))
- $('verify').innerHTML=`<div class="bar"><h2>字节级读回校验</h2>${badge(0,'✓ PASS　7 / 7')}</div><img src="${outUrl}"><div class="two"><div>写入目标<pre>${json(r.expected)}</pre></div><div>成品读回<pre>${json(r.actual)}</pre></div></div>
+ $('verify').innerHTML=`<div class="bar"><h2>字节级读回校验</h2>${badge(0,'✓ PASS　7 / 7')}</div><img src="${outUrl}"><p>成品尺寸：${esc(r.dimensions||'原图尺寸无损')} · ${esc(r.fmt.toUpperCase())}</p><div class="two"><div>写入目标<pre>${json(r.expected)}</pre></div><div>成品读回<pre>${json(r.actual)}</pre></div></div>
  ${r.pixel?'<p>DCT · '+esc(r.pixel)+' · CRC 通过</p><button id="sim" type="button">模拟压缩去元数据后像素读回验真</button>':''}
  <details><summary>原图 AIGC 记录　${r.before.length} 条</summary><pre>${json(r.before)}</pre></details><p>${esc(r.channels.join(' / '))}　·　偏移 +${r.offset} B</p><pre>${r.hex}</pre>${r.signed?'原 C2PA 数据已保留，签名需重验。':''}<a class="primary" href="${outUrl}" download="Moyi-AIGC.${r.fmt}">↓　下载带标成品</a>`
  if(r.pixel)$('sim').onclick=()=>{$('sim').textContent='JPEG 75 · 无元数据 · '+(r.jpeg75===r.pixel?'CRC 通过 '+r.jpeg75:'未通过')}

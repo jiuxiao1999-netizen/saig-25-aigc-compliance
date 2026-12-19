@@ -16,13 +16,14 @@ def test_deck():
 @pytest.mark.parametrize('num',[1,2,3,7,9,10,11,12,13,15,16])
 @pytest.mark.parametrize('side',['','left','right'])
 def test_write(num,side):
- b=next(root.glob('%02d *'%num)).read_bytes();fmt=openim(b).format
+ b=next(root.glob('%02d *'%num)).read_bytes();src_im=openim(b);fmt=src_im.format
  a=fields({'ContentProducer':'墨以 & 武汉','Label':'2'})
  out=write(b,a,side)
+ assert openim(out).size==src_im.size
  assert a in metadata(out)['AIGC']
  for k,d,t in chunks(b,fmt):
   if ancillary(k,fmt):assert t in out
- if not side:assert openim(b).tobytes()==openim(out).tobytes()
+ if not side:assert src_im.tobytes()==openim(out).tobytes()
  assert all(a in metadata(out)['AIGC'] for a in metadata(b)['AIGC'])
 @pytest.mark.parametrize('word','MAIN WAIT PAINT DAILY EMAIL DETAIL'.split())
 def test_negative(word):assert not match(word)
@@ -67,7 +68,23 @@ def test_camera():
   m=metadata(next(root.glob('%02d *'%num)).read_bytes())
   assert m['camera']['ISO']=='200' and not m['mark']
 def test_new_badge():
- for i in (1,2,3):
-  im=Image.new('RGB',(900,600),'#789abc')
-  out=write(encode(im,['JPEG','PNG','WEBP'][i-1]),fields({}),'left',6)
-  assert ocr(out)[0]
+ for i,side in enumerate(['right','left','right'],1):
+  im=Image.new('RGB',(900,600),['#f3f1ea','#12161f','#789abc'][i-1])
+  a=fields({'Label':'1'})
+  out=write(encode(im,['JPEG','PNG','WEBP'][i-1]),a,side,6,blind=True)
+  assert openim(out).size==im.size
+  hits,_=ocr(out)
+  assert hits and hits[0]['edge'] and hits[0]['pct']>=5.0,hits
+  if engine()=='rapidocr':assert hits[0]['ok'],hits
+  assert a in metadata(out)['AIGC']
+  buf=io.BytesIO()
+  openim(out).convert('RGB').save(buf,'JPEG',quality=75)
+  assert pixel.transform(openim(buf.getvalue()))=='MY25:'+pixel.payload(a['ProduceID'])[5:].hex()
+
+def test_badge_long_text_and_small_image():
+ im=Image.new('RGB',(512,512),'#e8ece6')
+ a=fields({'Label':'1'})
+ out=write(encode(im,'PNG'),a,'right',5,badge_text='AI 生成 · 江岸区墨以文化创意设计工作室出品')
+ assert openim(out).size==(512,512)
+ hits,_=ocr(out)
+ assert hits,hits

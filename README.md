@@ -44,7 +44,7 @@ cd saig-25-aigc-compliance
 
 1. **第 1 关 · 显式角标 OCR**：`OCR_BACKEND` 支持 `auto` / `vision` / `rapidocr`（macOS 优先 Apple Vision，Linux 使用 RapidOCR）。对全图、四角及上下边缘 7 区核查中英文 AI 标识关键词、边缘定位、字高占比（≥5%）与置信度；普通模式命中合规角标即早停，增强模式强制全 7 区深扫。
 2. **第 2 关 · 隐式元数据与官方 C2PA 验签**：完整解析与写入 **GB 45438-2025** 附录 E 七字段（`Label` / `ContentProducer` / `ProduceID` / `ReservedCode1` / `ContentPropagator` / `PropagateID` / `ReservedCode2`）、主流 AI 工作流块（ComfyUI / Stable Diffusion）与相机 EXIF；集成官方 `c2pa-python 0.39.1` 独立子进程离线核验签名与内容完整性。
-3. **第 2.5 关 · 仅追加合规补标与抗压缩像素盲水印**：仅在副本上追加标识（保留原件、不删原有字段）。支持底边扩展显式补标、七字段写入与字节级偏移回读校验（PASS）；可选在 8×8 亮度块 DCT 系数中冗余嵌入 `MY25` + 作品编号摘要 + CRC32 低 24 位，支持一键 **JPEG 75 模拟压缩读回验证**。
+3. **第 2.5 关 · 仅追加合规补标与抗压缩像素盲水印**：仅在副本上追加标识（保留原件、不删原有字段）。支持原图右下角（或左下角）2x 超采样磨砂胶囊显式补标（**保持原图宽高无损，不加底栏**，自适应亮暗底色与超长文案双行排版）、七字段写入与字节级偏移回读校验（PASS）；可选在 8×8 亮度块 DCT 系数中冗余嵌入 `MY25` + 作品编号摘要 + CRC32 低 24 位，支持一键 **JPEG 75 模拟压缩读回验证**。
 4. **第 3 关 · 本地像素取证 + 云端视觉法证联动**：
    - 本地集成频域/平滑度/噪声残差统计 + 可选 `Smaug-AI-Image-Detector` ONNX 底层像素取证模型（放置于 `models/smaug_ai_detector.onnx`，不随代码仓提交，缺失时自动降级）。
    - 云端复核兼容 OpenAI 接口（默认指向阿里云百炼 `qwen4-max`，通过 `VLM_API_KEY` / `DASHSCOPE_API_KEY` 启用），默认仅对前三关均无标图发送缩略图，可随时关闭；内置单 IP 限流（上传 30 次/分、视觉 15 次/时）与每日熔断 200 次，无密钥或超限自动降级纯离线。
